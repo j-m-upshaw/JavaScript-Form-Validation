@@ -3,11 +3,32 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <script type="application/javascript">
+            function checkdata() {
+                document.getElementById("name");
+                var username = document.getElementById("name");
+                var email_address = document.getElementById("email");
+                //When no username is given
+                if (username.value == "") {
+                    alert("Please enter the name");
+                    username.focus();
+                    return false;
+                }
+                //When no email address is given
+                if (email_address.value == "") {
+                    alert("Please enter the email address");
+                    email_address.focus();
+                    return false;
+                }
+
+                return true;
+            }
+        </script>
         <title>Contact Details</title>
     </head>
     <body>
         <h2>Enter your contact details:</h2> <br>
-        <form id="form1">
+        <form id="form1" onsubmit="return checkdata()">
             <label for="name">Name:</label>
             <input type="text" id="name" name="name">
             <br><br>
